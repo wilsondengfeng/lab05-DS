@@ -1,0 +1,30 @@
+meta {
+  name: POST
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/api/empleados
+  body: json
+  auth: inherit
+}
+
+body:json {
+    {
+      "id": 21,
+      "nombre": "wilson",
+      "apellido": "deng",
+      "email": "wilson.deng@empresa.com",
+      "telefono": "044823018",
+      "fechaContratacion": "2020-11-11",
+      "salario": 10000000,
+      "cargo": "Desarrollador Back",
+      "departamentoId": 4
+    }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
