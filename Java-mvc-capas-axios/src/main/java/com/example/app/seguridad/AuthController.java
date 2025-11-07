@@ -1,8 +1,11 @@
 package com.example.app.seguridad;
 
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -12,11 +15,11 @@ public class AuthController {
 
     private final AuthService authService;
 
-    // SIN sesión, SIN interceptor: solo valida y responde 200/401
     @PostMapping("/login")
-    public ResponseEntity<String> login(@RequestBody LoginRequest req){
-        return authService.validar(req.getUsuario(), req.getClave())
-                ? ResponseEntity.ok("OK")
-                : ResponseEntity.status(401).body("Usuario o clave incorrectos");
+    public ResponseEntity<?> login(@Valid @RequestBody LoginRequest req){
+        return authService.login(req.getUsuario(), req.getClave())
+                .<ResponseEntity<?>>map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.status(401)
+                        .body(Map.of("mensaje", "Usuario o clave incorrectos")));
     }
 }

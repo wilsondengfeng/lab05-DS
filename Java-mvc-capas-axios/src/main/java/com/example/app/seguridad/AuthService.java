@@ -1,16 +1,23 @@
 package com.example.app.seguridad;
 
-import com.example.app.usuarios.Usuario;
 import com.example.app.usuarios.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class AuthService {
     private final UsuarioRepository repo;
 
-    public boolean validar(String login, String clave){
-        return repo.findByLoginAndClave(login, clave).isPresent();
+    public Optional<LoginResponse> login(String login, String clave){
+        return repo.findByLoginAndClaveAndActivoTrue(login, clave)
+                .map(usuario -> new LoginResponse(
+                        usuario.getId(),
+                        usuario.getNombre(),
+                        usuario.getEmail(),
+                        usuario.getRol()
+                ));
     }
 }
